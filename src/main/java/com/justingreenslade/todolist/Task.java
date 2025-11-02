@@ -15,4 +15,7 @@ public class Task {
         this.isCompleted = true;
     }
 
+    public void markPending(){
+        this.isCompleted = false;
+    }
 }

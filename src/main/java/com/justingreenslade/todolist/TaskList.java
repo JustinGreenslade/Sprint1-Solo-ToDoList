@@ -20,32 +20,111 @@ public class TaskList {
         return head;
     }
 
-    public void addTask(String description){
+    public String addTask(String description){
         Task task = new Task(description);
         if (head == null){
             createTaskList(description);
-            return;
+            return description;
         }
         task.next = null;
         tail.next = task;
         tail = task;
         size++;
+        return description;
     }
 
-    public void markTaskCompleted(int taskNumber){
+    public String markTaskCompleted(int taskNumber){
         if (head == null){
             System.out.println("No tasks currently in the To-Do-list.");
-            return;
+            return null;
         }
         if (taskNumber < 1 || taskNumber > size){
             System.out.println("Invalid task number");
-            return;
+            return null;
         }
         Task current = head;
         for (int i = 1; i < taskNumber; i++) {
             current = current.next;
         }
+        if (current.isCompleted){
+            System.out.println("Task: (" + current.description + ") is already marked as completed.");
+            return null;
+        }
         current.markCompleted();
+        return current.description;
+    }
+
+    public String markTaskPending(int taskNumber){
+        if (head == null){
+            System.out.println("No tasks currently in the To-Do-list.");
+            return null;
+        }
+        if (taskNumber < 1 || taskNumber > size){
+            System.out.println("Invalid task number");
+            return null;
+        }
+        Task current = head;
+        for (int i = 1; i < taskNumber; i++) {
+            current = current.next;
+        }
+        if (!current.isCompleted){
+            System.out.println("Task: (" + current.description + ") is already marked as pending.");
+            return null;
+        }
+        current.markPending();
+        return current.description;
+    }
+
+    public String editTask(int taskNumber, String newDescription){
+        if (head == null){
+            System.out.println("No tasks currently in the To-Do-list.");
+            return null;
+        }
+        if (taskNumber < 1 || taskNumber > size){
+            System.out.println("Invalid task number");
+            return null;
+        }
+        Task current = head;
+        for (int i = 1; i < taskNumber; i++) {
+            current = current.next;
+        }
+        String oldDescription = current.description;
+        current.description = newDescription;
+        return oldDescription;
+    }
+
+    public String removeTask(int taskNumber){
+        if (head == null){
+            System.out.println("No tasks currently in the To-Do-list.");
+            return null;
+        }
+        if (taskNumber < 1 || taskNumber > size){
+            System.out.println("Invalid task number");
+            return null;
+        }
+        String description;
+        if (taskNumber == 1){
+            description = head.description;
+            head = head.next;
+            if (head == null){
+                tail = null;
+            }
+            size--;
+            return description;
+        }
+        Task current = head;
+        for (int i = 1; i < taskNumber - 1; i++) {
+            current = current.next;
+        }
+        description = current.next.description;
+        if (current.next == tail){
+            tail = current;
+            tail.next = null;
+        } else{
+            current.next = current.next.next;
+        }
+        size--;
+        return description;
     }
 
     public void printTasks(){

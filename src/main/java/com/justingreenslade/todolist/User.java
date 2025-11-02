@@ -9,12 +9,22 @@ public class User {
         this.taskList = new TaskList();
     }
 
-    public void addTask(String description){
-        taskList.addTask(description);
+    public String addTask(String description){
+        return taskList.addTask(description);
     }
-    public void markTaskCompleted(int taskNumber){
-        taskList.markTaskCompleted(taskNumber);
+    public String markTaskCompleted(int taskNumber){
+        return taskList.markTaskCompleted(taskNumber);
     }
+    public String markTaskPending(int taskNumber){
+        return taskList.markTaskPending(taskNumber);
+    }
+    public String editTask(int taskNumber, String newDescription){
+        return taskList.editTask(taskNumber, newDescription);
+    }
+    public String removeTask(int taskNumber){
+        return taskList.removeTask(taskNumber);
+    }
+
     public void printTasks(){
         System.out.println(name + "'s To-Do-List:");
         System.out.println("---------------------");
